@@ -25,13 +25,18 @@ document.addEventListener('keydown',function(ev){var t=ev.target.tagName;if(t===
 document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&ev.key==='k'){ev.preventDefault();inp.focus()}});
 $$('[data-open-search]').forEach(function(b){b.addEventListener('click',function(){inp.focus();inp.scrollIntoView({block:'center'})})});
 apply()}
-/* home search */
+/* home search + deal */
 var hs=$('[data-home-search]');
-if(hs){var res=$('[data-results]'),idx=null;
+if(hs){var res=$('[data-results]'),idx=null,dirs=$$('[data-dirs] .dcard'),stat=$('[data-sstat]'),base0=stat?stat.textContent:'';
 function load(cb){if(idx)return cb();fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb()}).catch(function(){})}
-hs.addEventListener('input',function(){var q=hs.value.trim().toLowerCase();if(!q){res.innerHTML='';return}load(function(){var out=idx.filter(function(e){return e.h.indexOf(q)>-1}).slice(0,40);res.innerHTML=out.length?out.map(function(e){return'<a href="'+e.p+'#'+e.i+'"><b>'+e.n+'</b><span>'+e.c+' &middot; '+e.pn+'</span></a>'}).join(''):'<p class="empty">Nothing yet. Try another word.</p>'})});
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+hs.addEventListener('input',function(){var q=hs.value.trim().toLowerCase();dirs.forEach(function(d){d.hidden=!!q&&d.getAttribute('data-hay').indexOf(q)<0});if(!q){res.innerHTML='';if(stat)stat.textContent=base0;return}
+ load(function(){var seen={},out=idx.filter(function(e){if(e.h.indexOf(q)<0||seen[e.u])return false;seen[e.u]=1;return true});if(stat)stat.textContent=out.length+' links match, '+dirs.filter(function(d){return!d.hidden}).length+' directories';res.innerHTML=out.length?out.slice(0,40).map(function(e){return'<a href="'+e.p+'#'+e.i+'"><b>'+esc(e.n)+'</b><span>'+esc(e.c)+' &middot; '+esc(e.pn)+'</span></a>'}).join(''):'<p class="empty">Nothing yet. Try another word.</p>'})});
 $$('[data-open-search]').forEach(function(b){b.addEventListener('click',function(){hs.focus();hs.scrollIntoView({block:'center'})})});
-document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&ev.key==='k'){ev.preventDefault();hs.focus()}})}
+document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&ev.key==='k'){ev.preventDefault();hs.focus()}});
+var dn=$('[data-deal-name]');
+if(dn){var cur=null;function deal(){load(function(){var seen={},pool=idx.filter(function(e){if(seen[e.u])return false;seen[e.u]=1;return true});cur=pool[Math.floor(Math.random()*pool.length)];dn.textContent=cur.n;$('[data-deal-desc]').textContent=cur.d;$('[data-deal-meta]').textContent=(cur.t==='free'?'FREE':'FREE TIER')+' \u00b7 '+cur.c.toUpperCase()+' \u00b7 /'+cur.p.replace(/^\//,'');$('[data-deal-open]').href=cur.u;$('[data-deal-list]').href=cur.p+'#'+cur.i})}
+ $('[data-deal-next]').addEventListener('click',deal);deal()}}
 /* terminal */
 var term=$('[data-term]');
 if(term){var log=$('.log',term),sp=$('.spark',term),vals=[],ev=[['ADDED','Cline','agent · free · bring your own model','ok'],['ADDED','Aider','terminal · git diff per edit','ok'],['ADDED','Ollama','local models · $0 per token','ok'],['CHECK','Jupiter','read the fee line first','ac'],['ADDED','Freqtrade','dry-run before live','ok'],['SKIP','paid alpha','public data, do the reading','no'],['ADDED','Dune','SQL over chain data','ok'],['ADDED','FRED','primary source macro series','ok'],['CHECK','labels','a tag is an opinion','ac'],['ADDED','Zed','fast editor + agent panel','ok'],['SKIP','shared logins','never. not here.','no']],i=0,bars='▁▂▃▄▅▆▇█';
