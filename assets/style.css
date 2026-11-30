@@ -1,8 +1,8 @@
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/kuroleak/assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/kuroleak/assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(/kuroleak/assets/fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(/kuroleak/assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(/kuroleak/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(/assets/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 :root{--bg:#07080b;--bg2:#101318;--raise:#171b22;--ink:#f2f4f7;--muted:#8b939e;--line:#f2f4f71a;--grid:#f2f4f709;--accent:#c8ff3d;--accent-ink:#0b1300;--accent-text:#c8ff3d;--good:#7ddea0;--bad:#ff6b6b;--sans:"Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--shell:min(1180px,calc(100% - 1.5rem));--shadow:0 24px 80px #00000073}
 :root[data-theme=light]{--bg:#f3f5f7;--bg2:#fff;--raise:#e7ebf0;--ink:#12151a;--muted:#4d5662;--line:#12151a1f;--grid:#12151a0b;--accent:#9be000;--accent-ink:#0b1300;--accent-text:#3c6a00;--good:#0d6b3a;--bad:#b3261e;--shadow:0 18px 50px #12151a1f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}

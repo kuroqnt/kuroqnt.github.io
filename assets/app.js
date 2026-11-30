@@ -28,7 +28,7 @@ apply()}
 /* home search */
 var hs=$('[data-home-search]');
 if(hs){var res=$('[data-results]'),idx=null;
-function load(cb){if(idx)return cb();fetch('/kuroleak/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb()}).catch(function(){})}
+function load(cb){if(idx)return cb();fetch('/search.json').then(function(r){return r.json()}).then(function(j){idx=j;cb()}).catch(function(){})}
 hs.addEventListener('input',function(){var q=hs.value.trim().toLowerCase();if(!q){res.innerHTML='';return}load(function(){var out=idx.filter(function(e){return e.h.indexOf(q)>-1}).slice(0,40);res.innerHTML=out.length?out.map(function(e){return'<a href="'+e.p+'#'+e.i+'"><b>'+e.n+'</b><span>'+e.c+' &middot; '+e.pn+'</span></a>'}).join(''):'<p class="empty">Nothing yet. Try another word.</p>'})});
 $$('[data-open-search]').forEach(function(b){b.addEventListener('click',function(){hs.focus();hs.scrollIntoView({block:'center'})})});
 document.addEventListener('keydown',function(ev){if((ev.ctrlKey||ev.metaKey)&&ev.key==='k'){ev.preventDefault();hs.focus()}})}

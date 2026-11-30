@@ -1,2 +1,2 @@
-# kuroleak
-Free tool index by @kuroqnt. Static site.
+# kuroqnt.github.io
+Free tool index by @kuroqnt.
