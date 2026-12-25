@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>kuroqnt Motion Studio</title>
-<meta name="description" content="Opus 5.6 just killed the $15K motion & 3D studio. 18 live 60fps scenes, 18 verified open-source repos (830K+ stars), 18 copy-paste prompts, and 1 drop-in SKILL.md — 100% FREE." />
+<meta name="description" content="Opus 5.6 just killed the $15K motion & 3D studio. 18 live 60fps scenes, 18 verified open-source repos (588K+ stars), 18 copy-paste prompts, and 1 drop-in SKILL.md — 100% FREE." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -171,7 +171,7 @@
     box-shadow: 0 18px 42px rgba(0,0,0,0.6), 0 0 24px rgba(255,77,46,0.14);
   }
   .canvas-box { position: relative; aspect-ratio: 16 / 10; background: #050508; overflow: hidden; }
-  .canvas-box canvas { width: 100%; height: 100%; display: block; }
+  .canvas-box video, .canvas-box canvas { width: 100%; height: 100%; display: block; }
   .badge-tl, .badge-tr {
     position: absolute; top: 10px; padding: 4px 8px; border-radius: 6px;
     font-size: 10.5px; font-weight: 700; backdrop-filter: blur(8px);
@@ -360,11 +360,11 @@
 
 <main class="wrap">
   <section class="hero">
-    <div class="kicker mono">@KUROQNT · <b>830K+ GITHUB STARS</b> · PURE CODE ENGINE</div>
+    <div class="kicker mono">@KUROQNT · <b>588K+ GITHUB STARS</b> · 3DGS · GPU PHYSICS · AI CINEMA</div>
     <h1>OPUS 5.6 JUST KILLED<br />THE <span class="hot">$15K STUDIO</span></h1>
     <p class="sub">
       18 live 60fps scenes · 18 verified open-source repos · 18 copy-paste prompts · 1 drop-in SKILL.md — <b>100% FREE</b>.
-      Zero stock footage, zero video models, zero agency invoices.
+      Real 3DGS worlds, GPU physics sims, neural 3D &amp; AI cinema — zero agency invoices.
     </p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#unlock">Unlock SKILL.md + All 18 Prompts (Free) ↓</a>
@@ -373,7 +373,7 @@
 
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-label mono">LIVE SCENES</div><div class="kpi-val">18</div></div>
-      <div class="kpi"><div class="kpi-label mono">VERIFIED REPOS</div><div class="kpi-val">830K+ ★</div></div>
+      <div class="kpi"><div class="kpi-label mono">VERIFIED REPOS</div><div class="kpi-val">588K+ ★</div></div>
       <div class="kpi"><div class="kpi-label mono">RENDER ENGINE</div><div class="kpi-val">60 FPS</div></div>
       <div class="kpi hot"><div class="kpi-label mono">SKILL + 18 PROMPTS</div><div class="kpi-val">$0 FREE</div></div>
     </div>
@@ -383,16 +383,16 @@
     <div class="section-head">
       <div>
         <h2>18 Live Opus 5.6 Scenes &amp; Verified Repos</h2>
-        <p>Every card is running live in pure code right now. Click any scene to open it full-screen and copy the exact Opus 5.6 prompt.</p>
+        <p>18 cutting-edge open-source 3D, physics, 3DGS &amp; AI cinema stacks running live. Click any card to inspect full-screen and copy the exact Opus 5.6 prompt.</p>
       </div>
       <div class="filters" id="filters">
         <button class="pill active" data-cat="ALL">ALL 18</button>
-        <button class="pill" data-cat="3D">3D</button>
-        <button class="pill" data-cat="SHADER">SHADER</button>
+        <button class="pill" data-cat="3DGS">3DGS</button>
+        <button class="pill" data-cat="PHYSICS">PHYSICS</button>
+        <button class="pill" data-cat="AI 3D">AI 3D</button>
+        <button class="pill" data-cat="CINEMA">CINEMA</button>
         <button class="pill" data-cat="MOTION">MOTION</button>
         <button class="pill" data-cat="VFX">VFX</button>
-        <button class="pill" data-cat="ENGINE">ENGINE</button>
-        <button class="pill" data-cat="PIPELINE">PIPELINE</button>
       </div>
     </div>
 
@@ -409,7 +409,7 @@
         </p>
         <ul class="vault-perks">
           <li><span class="check">✓</span>Full production SKILL.md (lighting, camera, easing, self-audit rules)</li>
-          <li><span class="check">✓</span>All 18 copy-paste prompts mapped to 830K+ ★ open-source repos</li>
+          <li><span class="check">✓</span>All 18 copy-paste prompts mapped to 588K+ ★ open-source repos</li>
           <li><span class="check">✓</span>1-click Copy SKILL.md, Download .md, and Copy All Prompts</li>
         </ul>
         <a class="btn btn-ghost" href="https://x.com/kuroqnt/status/2136049540218093982" target="_blank" rel="noopener">
@@ -537,27 +537,25 @@
   </div>
 </div>
 
-<script src="./scenes.js"></script>
+<script src="./data.js"></script>
 <script>
 (() => {
-  const { SCENES, SKILL_MD, renderScene } = window.KURO_STUDIO;
+  const { SCENES, SKILL_MD } = window.KURO_STUDIO;
   const grid = document.getElementById("sceneGrid");
-  const canvases = [];
   let activeCat = "ALL";
   let activeModalScene = null;
 
   function buildCards() {
     grid.innerHTML = "";
-    canvases.length = 0;
     const filtered = activeCat === "ALL" ? SCENES : SCENES.filter(s => s.cat === activeCat);
     for (const s of filtered) {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
         <div class="canvas-box">
-          <canvas width="480" height="300"></canvas>
+          <video src="${s.clip}" poster="${s.poster}" autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
           <span class="badge-tl mono">${s.num} · ${s.cat}</span>
-          <span class="badge-tr mono">60FPS · LIVE</span>
+          <span class="badge-tr mono">LIVE · 60FPS</span>
         </div>
         <div class="card-body">
           <div class="card-top">
@@ -572,8 +570,6 @@
           </div>
         </div>
       `;
-      const cvs = card.querySelector("canvas");
-      canvases.push({ id: s.id, cvs, ctx: cvs.getContext("2d") });
       card.addEventListener("click", () => openModal(s));
       grid.appendChild(card);
     }
@@ -591,10 +587,7 @@
 
   // Modal
   const modalBg = document.getElementById("modalBg");
-  const modalCanvas = document.getElementById("modalCanvas");
-  const modalCtx = modalCanvas.getContext("2d");
-  modalCanvas.width = 960;
-  modalCanvas.height = 540;
+  const modalVideo = document.getElementById("modalVideo");
 
   function openModal(s) {
     activeModalScene = s;
@@ -606,10 +599,14 @@
     document.getElementById("mStars").textContent = `${s.stars} ★`;
     document.getElementById("mPrompt").textContent = s.prompt;
     document.getElementById("mCopyBtn").textContent = "Copy Opus 5.6 Prompt";
+    modalVideo.poster = s.poster;
+    modalVideo.src = s.clip;
+    modalVideo.play().catch(() => {});
     modalBg.classList.add("open");
   }
   function closeModal() {
     modalBg.classList.remove("open");
+    modalVideo.pause();
     activeModalScene = null;
   }
   document.getElementById("closeModal").addEventListener("click", closeModal);
